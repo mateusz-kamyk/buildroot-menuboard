@@ -1,0 +1,4 @@
+dtoverlay=vc4-kms-v3d
+gpu_mem=128
+disable_overscan=1
+hdmi_force_hotplug=1

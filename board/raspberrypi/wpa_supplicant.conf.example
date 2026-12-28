@@ -1,0 +1,8 @@
+update_config=1
+country=PL
+
+network={
+    ssid="YOUR_SSID"
+    psk="YOUR_PSK"
+    key_mgmt=WPA-PSK
+}

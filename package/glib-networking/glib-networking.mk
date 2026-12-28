@@ -37,3 +37,5 @@ GLIB_NETWORKING_CONF_OPTS += -Dopenssl=disabled
 endif
 
 $(eval $(meson-package))
+# Override to disable tests (PKCS11 not available)
+GLIB_NETWORKING_CONF_OPTS += -Dinstalled_tests=false

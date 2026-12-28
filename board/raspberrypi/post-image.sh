@@ -16,6 +16,11 @@ if [ ! -e "${GENIMAGE_CFG}" ]; then
 		FILES+=( "${i#${BINARIES_DIR}/}" )
 	done
 
+	# Add overlay files
+	for i in vc4-kms-v3d.dtbo vc4-kms-v3d-pi4.dtbo; do
+		f="${BINARIES_DIR}/rpi-firmware/overlays/${i}"
+		[ -f "$f" ] && FILES+=( "rpi-firmware/overlays/${i}" )
+	done
 	KERNEL=$(sed -n 's/^kernel=//p' "${BINARIES_DIR}/rpi-firmware/config.txt")
 	FILES+=( "${KERNEL}" )
 

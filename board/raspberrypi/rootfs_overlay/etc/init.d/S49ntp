@@ -1,0 +1,28 @@
+#!/bin/sh
+
+DAEMON=/usr/sbin/ntpd
+PIDFILE=/var/run/ntpd.pid
+
+case "$1" in
+  start)
+    echo "Starting NTP daemon..."
+    $DAEMON -g -q -p pool.ntp.org 2>/dev/null
+    $DAEMON -p $PIDFILE
+    ;;
+  stop)
+    echo "Stopping NTP daemon..."
+    [ -f $PIDFILE ] && kill $(cat $PIDFILE) 2>/dev/null
+    rm -f $PIDFILE
+    ;;
+  restart|reload)
+    "$0" stop
+    sleep 1
+    "$0" start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
+
+exit 0

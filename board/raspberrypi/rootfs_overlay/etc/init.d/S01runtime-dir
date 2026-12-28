@@ -1,0 +1,20 @@
+#!/bin/sh
+
+# Prepare XDG_RUNTIME_DIR early in boot
+
+RUNTIME_DIR=/tmp/runtime-root
+
+case "$1" in
+  start)
+    mkdir -p "$RUNTIME_DIR"
+    chmod 0700 "$RUNTIME_DIR"
+    ;;
+  stop)
+    ;;
+  *)
+    echo "Usage: $0 {start|stop}"
+    exit 1
+    ;;
+esac
+
+exit 0
