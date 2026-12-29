@@ -1,0 +1,61 @@
+#!/bin/sh
+
+DAEMON=/usr/bin/weston
+PIDFILE=/var/run/weston.pid
+WESTON_ARGS="--config=/etc/weston.ini --log=/var/log/weston.log"
+
+export XDG_RUNTIME_DIR=/tmp/runtime-root
+export HOME=/root
+
+weston_running() {
+	[ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null
+}
+
+start() {
+	printf "Starting menuboard: "
+	mkdir -p "$XDG_RUNTIME_DIR" && chmod 0700 "$XDG_RUNTIME_DIR"
+
+	i=0
+	while [ ! -e /dev/dri/card0 ] && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+
+	start-stop-daemon -S -q -b -m -p "$PIDFILE" \
+		--exec "$DAEMON" -- $WESTON_ARGS
+	[ $? = 0 ] && echo "OK" || echo "FAIL"
+}
+
+stop() {
+	printf "Stopping menuboard: "
+	start-stop-daemon -K -q -p "$PIDFILE"
+
+	i=0
+	while weston_running && [ $i -lt 10 ]; do
+		sleep 1
+		i=$((i + 1))
+	done
+	weston_running && kill -9 "$(cat "$PIDFILE")" 2>/dev/null
+
+	killall cog 2>/dev/null
+	rm -f "$PIDFILE"
+	echo "OK"
+}
+
+case "$1" in
+  start)
+	start
+	;;
+  stop)
+	stop
+	;;
+  restart|reload)
+	stop
+	start
+	;;
+  *)
+	echo "Usage: $0 {start|stop|restart}"
+	exit 1
+esac
+
+exit 0

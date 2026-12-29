@@ -1,0 +1,33 @@
+#!/bin/sh
+
+SCREEN1_URL=""
+SCREEN2_URL=""
+DATA_DIR="/var/lib/menuboard"
+
+[ -r /etc/menuboard.conf ] && . /etc/menuboard.conf
+
+WESTON_PID=$PPID
+
+run_screen() {
+	n=$1
+	url=$2
+	[ -n "$url" ] || return 0
+
+	dir="$DATA_DIR/screen$n"
+	log="/var/log/cog-screen$n.log"
+	mkdir -p "$dir/data" "$dir/cache"
+
+	while kill -0 "$WESTON_PID" 2>/dev/null; do
+		[ -f "$log" ] && mv -f "$log" "$log.old"
+		XDG_DATA_HOME="$dir/data" XDG_CACHE_HOME="$dir/cache" \
+			cog --platform=wl \
+				--gapplication-app-id="menuboard.screen$n" \
+				--webprocess-failure=restart \
+				"$url" >"$log" 2>&1
+		sleep 2
+	done
+}
+
+run_screen 1 "$SCREEN1_URL" &
+run_screen 2 "$SCREEN2_URL" &
+wait
