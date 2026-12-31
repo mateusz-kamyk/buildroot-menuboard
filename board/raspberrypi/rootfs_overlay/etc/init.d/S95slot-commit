@@ -1,0 +1,29 @@
+#!/bin/sh
+#
+# After a trial boot (reboot-tryboot) makes the running slot the default
+# one, but only if weston is still running a minute after start.
+
+commit_slot() {
+        sleep 60
+
+        if ! kill -0 "$(cat /var/run/weston.pid)" 2>/dev/null; then
+                return
+        fi
+
+        if grep -q "root=/dev/mmcblk0p5" /proc/cmdline; then
+                own_file=/usr/share/menuboard/autoboot-a.txt
+        else
+                own_file=/usr/share/menuboard/autoboot-b.txt
+        fi
+
+        mount /dev/mmcblk0p1 /mnt
+        if ! cmp -s "$own_file" /mnt/autoboot.txt; then
+                cp "$own_file" /mnt/autoboot.new
+                mv /mnt/autoboot.new /mnt/autoboot.txt
+        fi
+        umount /mnt
+}
+
+if [ "$1" = "start" ]; then
+        commit_slot &
+fi

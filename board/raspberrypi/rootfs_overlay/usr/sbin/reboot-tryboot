@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+
+import ctypes
+import os
+
+os.sync()
+
+libc = ctypes.CDLL(None)
+libc.syscall(88, 0xfee1dead, 672274793, 0xa1b2c3d4, b"0 tryboot")

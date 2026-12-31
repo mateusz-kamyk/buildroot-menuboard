@@ -37,7 +37,7 @@ fi
 # space. We don't rely on genimage to build the rootfs image, just to insert a
 # pre-built one in the disk image.
 
-cp "${BOARD_DIR}/autoboot.txt" "${BINARIES_DIR}/autoboot.txt"
+cp "${BOARD_DIR}/rootfs_overlay/usr/share/menuboard/autoboot-a.txt" "${BINARIES_DIR}/autoboot.txt"
 cp "${BOARD_DIR}/cmdline-a.txt" "${BINARIES_DIR}/cmdline-a.txt"
 cp "${BOARD_DIR}/cmdline-b.txt" "${BINARIES_DIR}/cmdline-b.txt"
 
