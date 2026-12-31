@@ -2,7 +2,8 @@
 
 DAEMON=/usr/bin/weston
 PIDFILE=/var/run/weston.pid
-WESTON_ARGS="--config=/etc/weston.ini --log=/var/log/weston.log"
+LOG_DIR=/data/menuboard/logs
+WESTON_ARGS="--config=/etc/weston.ini --log=$LOG_DIR/weston.log"
 
 export XDG_RUNTIME_DIR=/tmp/runtime-root
 export HOME=/root
@@ -14,6 +15,12 @@ weston_running() {
 start() {
 	printf "Starting menuboard: "
 	mkdir -p "$XDG_RUNTIME_DIR" && chmod 0700 "$XDG_RUNTIME_DIR"
+
+	mkdir -p "$LOG_DIR"
+	# The log now survives reboots, keep only the previous run
+	if [ -f "$LOG_DIR/weston.log" ]; then
+		mv -f "$LOG_DIR/weston.log" "$LOG_DIR/weston.log.old"
+	fi
 
 	i=0
 	while [ ! -e /dev/dri/card0 ] && [ $i -lt 10 ]; do

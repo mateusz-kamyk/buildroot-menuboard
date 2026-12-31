@@ -2,7 +2,7 @@
 
 SCREEN1_URL=""
 SCREEN2_URL=""
-DATA_DIR="/var/lib/menuboard"
+DATA_DIR="/data/menuboard"
 
 [ -r /etc/menuboard.conf ] && . /etc/menuboard.conf
 
@@ -14,8 +14,8 @@ run_screen() {
 	[ -n "$url" ] || return 0
 
 	dir="$DATA_DIR/screen$n"
-	log="/var/log/cog-screen$n.log"
-	mkdir -p "$dir/data" "$dir/cache"
+	log="$DATA_DIR/logs/cog-screen$n.log"
+	mkdir -p "$dir/data" "$dir/cache" "$DATA_DIR/logs"
 
 	while kill -0 "$WESTON_PID" 2>/dev/null; do
 		[ -f "$log" ] && mv -f "$log" "$log.old"

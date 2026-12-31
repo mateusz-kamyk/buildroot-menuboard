@@ -10,3 +10,6 @@ if [ -e ${TARGET_DIR}/etc/inittab ]; then
 elif [ -d ${TARGET_DIR}/etc/systemd ]; then
     rm -f "${TARGET_DIR}/etc/systemd/system/getty.target.wants/getty@tty1.service"
 fi
+
+# Mount point for the data partition (/dev/mmcblk0p7, see /etc/fstab)
+mkdir -p "${TARGET_DIR}/data"
