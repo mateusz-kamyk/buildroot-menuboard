@@ -1,25 +1,83 @@
-image boot.vfat {
-	vfat {
-		files = {
-#BOOT_FILES#
-		}
-	}
+image autoboot.vfat {
+        vfat {
+                files = {
+                        "autoboot.txt"
+                }
+        }
 
-	size = 64M
+        size = 32M
+}
+
+image boot-a.vfat {
+        vfat {
+                files = {
+#BOOT_FILES#
+                }
+
+                file cmdline.txt {
+                        image = "cmdline-a.txt"
+                }
+        }
+
+        size = 64M
+}
+
+image boot-b.vfat {
+        vfat {
+                files = {
+#BOOT_FILES#
+                }
+
+                file cmdline.txt {
+                        image = "cmdline-b.txt"
+                }
+        }
+
+        size = 64M
+}
+
+image data.ext4 {
+        ext4 {
+                label = "data"
+        }
+
+        size = 4G
 }
 
 image sdcard.img {
-	hdimage {
-	}
+        hdimage {
+        }
 
-	partition boot {
-		partition-type = 0xC
-		bootable = "true"
-		image = "boot.vfat"
-	}
+        partition autoboot {
+                partition-type = 0xC
+                bootable = "true"
+                image = "autoboot.vfat"
+        }
 
-	partition rootfs {
-		partition-type = 0x83
-		image = "rootfs.ext4"
-	}
+        partition boot_a {
+                partition-type = 0xC
+                image = "boot-a.vfat"
+        }
+
+        partition boot_b {
+                partition-type = 0xC
+                image = "boot-b.vfat"
+        }
+
+        partition rootfs_a {
+                partition-type = 0x83
+                image = "rootfs.ext4"
+                size = 2G
+        }
+
+        partition rootfs_b {
+                partition-type = 0x83
+                image = "rootfs.ext4"
+                size = 2G
+        }
+
+        partition data {
+                partition-type = 0x83
+                image = "data.ext4"
+        }
 }

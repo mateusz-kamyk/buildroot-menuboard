@@ -13,6 +13,9 @@ if [ ! -e "${GENIMAGE_CFG}" ]; then
 	FILES=()
 
 	for i in "${BINARIES_DIR}"/*.dtb "${BINARIES_DIR}"/rpi-firmware/*; do
+		if [ "$(basename "${i}")" = "cmdline.txt" ]; then
+            continue
+        fi
 		FILES+=( "${i#${BINARIES_DIR}/}" )
 	done
 
@@ -33,6 +36,10 @@ fi
 # ${GENIMAGE_TMP}/root so passing TARGET_DIR would be a waste of time and disk
 # space. We don't rely on genimage to build the rootfs image, just to insert a
 # pre-built one in the disk image.
+
+cp "${BOARD_DIR}/autoboot.txt" "${BINARIES_DIR}/autoboot.txt"
+cp "${BOARD_DIR}/cmdline-a.txt" "${BINARIES_DIR}/cmdline-a.txt"
+cp "${BOARD_DIR}/cmdline-b.txt" "${BINARIES_DIR}/cmdline-b.txt"
 
 trap 'rm -rf "${ROOTPATH_TMP}"' EXIT
 ROOTPATH_TMP="$(mktemp -d)"

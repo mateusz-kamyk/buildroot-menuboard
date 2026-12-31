@@ -1,0 +1,1 @@
+root=/dev/mmcblk0p5 rootwait console=tty1 console=ttyAMA0,115200 quiet swiotlb=131072 loglevel=0 fbcon=map:99
