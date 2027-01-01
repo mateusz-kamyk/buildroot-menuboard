@@ -1,0 +1,5 @@
+if grep -q "root=/dev/mmcblk0p5" /proc/cmdline; then
+        SWUPDATE_ARGS="$SWUPDATE_ARGS -e stable,copy_b"
+else
+        SWUPDATE_ARGS="$SWUPDATE_ARGS -e stable,copy_a"
+fi

@@ -53,4 +53,11 @@ genimage \
 	--outputpath "${BINARIES_DIR}" \
 	--config "${GENIMAGE_CFG}"
 
+# Update package for swupdate. sw-description has to be the first file inside.
+cp "${BOARD_DIR}/sw-description" "${BINARIES_DIR}/sw-description"
+cd "${BINARIES_DIR}"
+for file in sw-description boot-a.vfat boot-b.vfat rootfs.ext4; do
+    echo "${file}"
+done | cpio -o -H crc > menuboard.swu
+
 exit $?

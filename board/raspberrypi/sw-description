@@ -1,0 +1,39 @@
+{
+        "software": {
+                "version": "1.0.0",
+                "stable": {
+                        "copy_a": {
+                                "images": [
+                                        {
+                                                "filename": "boot-a.vfat",
+                                                "device": "/dev/mmcblk0p2",
+                                                "type": "raw",
+                                                "installed-directly": true
+                                        },
+                                        {
+                                                "filename": "rootfs.ext4",
+                                                "device": "/dev/mmcblk0p5",
+                                                "type": "raw",
+                                                "installed-directly": true
+                                        }
+                                ]
+                        },
+                        "copy_b": {
+                                "images": [
+                                        {
+                                                "filename": "boot-b.vfat",
+                                                "device": "/dev/mmcblk0p3",
+                                                "type": "raw",
+                                                "installed-directly": true
+                                        },
+                                        {
+                                                "filename": "rootfs.ext4",
+                                                "device": "/dev/mmcblk0p6",
+                                                "type": "raw",
+                                                "installed-directly": true
+                                        }
+                                ]
+                        }
+                }
+        }
+}
