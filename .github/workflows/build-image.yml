@@ -1,0 +1,19 @@
+name: Build image
+
+on:
+  push:
+    branches: [menuboard-rpi4]
+
+jobs:
+  build:
+    runs-on: self-hosted
+    # The default limit is 6 hours; a build that recompiles e.g. WebKit takes longer.
+    timeout-minutes: 1440
+    env:
+      BUILD_DIR: /home/mateusz/cog-menuboard-buildroot/buildroot
+    steps:
+      - name: Update sources
+        run: git -C "$BUILD_DIR" pull --ff-only
+
+      - name: Build
+        run: make -C "$BUILD_DIR"
