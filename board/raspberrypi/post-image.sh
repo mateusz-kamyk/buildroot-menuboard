@@ -44,6 +44,9 @@ cp "${BOARD_DIR}/cmdline-b.txt" "${BINARIES_DIR}/cmdline-b.txt"
 trap 'rm -rf "${ROOTPATH_TMP}"' EXIT
 ROOTPATH_TMP="$(mktemp -d)"
 
+# Everything from board/raspberrypi/data ends up on the data partition (/data).
+cp -r "${BOARD_DIR}/data/." "${ROOTPATH_TMP}/"
+
 rm -rf "${GENIMAGE_TMP}"
 
 genimage \
