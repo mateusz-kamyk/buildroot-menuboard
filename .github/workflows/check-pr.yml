@@ -1,0 +1,26 @@
+name: Check pull request
+
+on:
+  pull_request:
+    branches: [menuboard-rpi4]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell syntax
+        run: |
+          bash -n board/raspberrypi/post-image.sh
+          sh -n board/raspberrypi/post-build.sh
+          for script in board/raspberrypi/rootfs_overlay/etc/init.d/S* \
+                        board/raspberrypi/rootfs_overlay/usr/bin/menuboard-start; do
+            sh -n "$script"
+          done
+
+      - name: Update package description is valid JSON
+        run: python3 -m json.tool board/raspberrypi/sw-description > /dev/null
+
+      - name: Python syntax
+        run: python3 -m py_compile board/raspberrypi/rootfs_overlay/usr/sbin/reboot-tryboot
