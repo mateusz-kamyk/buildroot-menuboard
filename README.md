@@ -18,7 +18,8 @@ at the end; everything else is stock Buildroot
 - **Remote update** with swupdate: an upload page on port 8080.
 - **Separate data partition** for settings, browser cache and logs, so an
   update does not touch them.
-- **Automatic build** on every push by GitHub Actions (self-hosted runner).
+- **CI with GitHub Actions:** every pull request gets a quick syntax check, and
+  a merge to `menuboard-rpi4` builds the image on a self-hosted runner.
 
 ## SD card layout
 
@@ -73,12 +74,14 @@ reach a device only when the full card image is written.
 
 ## Project files
 
-| Path                                | Purpose                                 |
-|-------------------------------------|-----------------------------------------|
-| `configs/menuboard_rpi4_defconfig`  | build configuration                     |
-| `board/raspberrypi/genimage.cfg.in` | SD card layout                          |
-| `board/raspberrypi/post-image.sh`   | builds `sdcard.img` and `menuboard.swu` |
-| `board/raspberrypi/sw-description`  | content of the update package           |
-| `board/raspberrypi/rootfs_overlay/` | files added to the root filesystem      |
-| `board/raspberrypi/data/`           | initial content of the data partition   |
-| `.github/workflows/build-image.yml` | build on push                           |
+| Path                                                        | Purpose                                       |
+|-------------------------------------------------------------|-----------------------------------------------|
+| `configs/menuboard_rpi4_defconfig`                          | build configuration                           |
+| `board/raspberrypi/genimage.cfg.in`                         | SD card layout                                |
+| `board/raspberrypi/post-image.sh`                           | builds `sdcard.img` and `menuboard.swu`       |
+| `board/raspberrypi/sw-description`                          | content of the update package                 |
+| `board/raspberrypi/data/`                                   | initial content of the data partition         |
+| `board/raspberrypi/rootfs_overlay/`                         | files added to the root filesystem            |
+| `board/raspberrypi/rootfs_overlay/usr/bin/menuboard-start`  | starts the browsers on both screens           |
+| `.github/workflows/check-pr.yml`                            | syntax checks for every pull request          |
+| `.github/workflows/build-image.yml`                         | image build after a merge to `menuboard-rpi4` |
