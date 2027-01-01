@@ -61,6 +61,6 @@ cp "${BOARD_DIR}/sw-description" "${BINARIES_DIR}/sw-description"
 cd "${BINARIES_DIR}"
 for file in sw-description boot-a.vfat boot-b.vfat rootfs.ext4; do
     echo "${file}"
-done | cpio -o -H crc > menuboard.swu
+done | cpio -o -L -H crc > menuboard.swu
 
 exit $?
